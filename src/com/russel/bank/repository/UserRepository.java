@@ -4,15 +4,13 @@ import com.russel.bank.entity.User;
 import com.russel.bank.service.UserService;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class UserRepository {
     private static Set<User> USERS = new HashSet<>();
     private static List<Transaction> transactions = new ArrayList<>();
+    Map<String, Boolean> chequeBookRequest = new HashMap<>();
 
     static {  // to initlase the members called only ones and of both constructor & static block is present then static block is called first
 
@@ -25,6 +23,39 @@ public class UserRepository {
         USERS.add(user1);
         USERS.add(user2);
         USERS.add(user3);
+    }
+    public void approveChequeBookRequest(String userId){
+             if(chequeBookRequest.containsKey(userId)){
+                 //  approving by admin
+                 chequeBookRequest.put(userId, true);
+             }
+    }
+    public  List<String> getUserIdsForChequeBookRequest(){
+             /// method to filter out the checque book requests which are pending
+          List<String> userIds = new ArrayList<>();
+          for(Map.Entry<String, Boolean> entry: chequeBookRequest.entrySet()){
+              if(!entry.getValue()){
+                  userIds.add(entry.getKey());           /// userIds will store all the ids which have the false value
+              }
+          }
+          return userIds;
+    }
+
+    public void raiseChequeBookRequest(String userId){
+           chequeBookRequest.put(userId, false);
+    }
+    public Map<String, Boolean> getAllChequeBookRequest(){
+        return chequeBookRequest;
+    }
+    public void printTransactions(String userId){
+          List<Transaction> filteredTransaction = transactions.stream().filter(transaction -> transaction.getTransactionPerformedBy().equals(userId)).collect(Collectors.toList());
+        System.out.println("Date\t   UserId\t  transaction amount\t type\t init balance\t final balance");
+        System.out.println("-------------------------------------------------------------------------------------");
+        for(Transaction t : filteredTransaction){
+            System.out.println(t.getTransactionDate() + " \t" + t.getTransactionId() + "     \t" + t.getTransactionAmount() + "          \t " + t.getTransactionType() + "   \t " +
+                    t.getInitialBalance() + "      \t" + t.getFinalBalance());
+        }
+        System.out.println("--------------------------------------------------------------------------------------");
     }
     public boolean transferAmount(String userId, String payeeId, Double amount){
         boolean isDebited = debit(userId, amount, payeeId);
