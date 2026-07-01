@@ -1,4 +1,4 @@
-package com.russel.bank.entity;
+package com.myQUOTA.bank.entity;
 
 import java.util.Objects;
 

@@ -1,6 +1,6 @@
-package com.russel.bank.main;
+package com.myQUOTA.bank.main;
 
-import com.russel.bank.repository.UserRepositoryDB;
+import com.myQUOTA.bank.repository.UserRepositoryDB;
 
 public class TestRegister {
 

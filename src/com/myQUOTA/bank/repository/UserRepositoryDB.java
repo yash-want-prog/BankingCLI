@@ -1,8 +1,8 @@
-package com.russel.bank.repository;
+package com.myQUOTA.bank.repository;
 
-import com.russel.bank.database.DBConnection;
-import com.russel.bank.entity.Transaction;
-import com.russel.bank.entity.User;
+import com.myQUOTA.bank.database.DBConnection;
+import com.myQUOTA.bank.entity.Transaction;
+import com.myQUOTA.bank.entity.User;
 
 import java.sql.*;
 import java.sql.Date;

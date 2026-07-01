@@ -1,6 +1,6 @@
-package com.russel.bank.main;
+package com.myQUOTA.bank.main;
 
-import com.russel.bank.database.DBConnection;
+import com.myQUOTA.bank.database.DBConnection;
 
 import java.sql.Connection;
 

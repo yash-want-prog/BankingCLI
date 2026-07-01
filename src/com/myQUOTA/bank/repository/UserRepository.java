@@ -1,7 +1,6 @@
-package com.russel.bank.repository;
-import com.russel.bank.entity.Transaction;
-import com.russel.bank.entity.User;
-import com.russel.bank.service.UserService;
+package com.myQUOTA.bank.repository;
+import com.myQUOTA.bank.entity.Transaction;
+import com.myQUOTA.bank.entity.User;
 
 import java.time.LocalDate;
 import java.util.*;

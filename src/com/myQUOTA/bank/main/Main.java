@@ -1,8 +1,7 @@
-package com.russel.bank.main;
-import com.russel.bank.entity.User;
-import com.russel.bank.service.UserService;
+package com.myQUOTA.bank.main;
+import com.myQUOTA.bank.entity.User;
+import com.myQUOTA.bank.service.UserService;
 
-import java.sql.SQLOutput;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;

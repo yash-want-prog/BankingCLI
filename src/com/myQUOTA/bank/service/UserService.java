@@ -1,6 +1,6 @@
-package com.russel.bank.service;
-import com.russel.bank.repository.UserRepositoryDB;
-import com.russel.bank.entity.User;
+package com.myQUOTA.bank.service;
+import com.myQUOTA.bank.repository.UserRepositoryDB;
+import com.myQUOTA.bank.entity.User;
 import java.util.List;
 import java.util.Map;
 
